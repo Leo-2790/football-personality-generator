@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#f5f6f8" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23111419'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%23fff' stroke-width='4'/%3E%3Cpath d='M32 18l8 6-3 10H27l-3-10zM17 35l10-1 5 12M47 35l-10-1-5 12' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E" />
+  <title>足球人格生成器 · V0.4</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="scene.css" />
+  <link rel="stylesheet" href="trust-scene.css" />
+  <link rel="stylesheet" href="comeback-scene.css" />
+  <link rel="stylesheet" href="penalty-scene.css" />
+  <link rel="stylesheet" href="sub-scene.css" />
+  <link rel="stylesheet" href="interview-scene.css" />
+  <link rel="stylesheet" href="realism.css" />
+  <link rel="stylesheet" href="rendered-scene.css" />
+</head>
+<body>
+  <main class="prototype">
+    <header class="topbar">
+      <button class="brand" data-action="home">足球人格生成器 <small>FLOW V0.4 · MATCH REPORT</small></button>
+      <div class="stepper" aria-label="流程进度">
+        <span data-step="test">1 场景自述</span><span data-step="self">2 本人档案</span><span data-step="verify">3 队友核验</span><span data-step="report">4 对照报告</span>
+      </div>
+      <span class="mobile-step" id="mobileStep">第 1 / 4 步</span>
+    </header>
+
+    <section class="view active" id="setup">
+      <div class="panel intro-panel">
+        <p class="kicker">六个比赛瞬间 · 一个本人版本</p>
+        <h1>你以为自己，<br>是怎样的球员？</h1>
+        <p class="description">没有标准答案。六个第一人称比赛情境会形成你的本人档案，再由熟悉你的队友核验：先邀请 1 位就能开始，3 位会让报告更稳定。</p>
+        <label class="field-label" for="nickname">球场昵称</label>
+        <input id="nickname" maxlength="10" placeholder="例如：阿杰" autocomplete="off" />
+        <button class="primary" id="startButton" disabled>进入第一场比赛</button>
+        <button class="secondary resume-button" id="resumeButton" hidden>继续上次未完成的测试</button>
+        <p class="privacy-note">请勿填写真实姓名或敏感信息。分享链接会携带昵称、人格与待核验陈述，任何拿到链接的人都能看到。</p>
+      </div>
+      <aside class="logic-card scorecard-aside"><b>SCOUTING FILE 06</b><strong>五项球场倾向</strong><ul><li>球权欲</li><li>团队性</li><li>逆风担当</li><li>表达欲</li><li>风险偏好</li></ul></aside>
+    </section>
+
+    <section class="view" id="quiz">
+      <div class="quiz-head">
+        <div><span id="questionNumber">场景 1 / 6</span><div class="progress"><i id="quizProgress"></i></div></div>
+        <div class="quiz-tools"><button class="text-button" id="skipAnimation">跳过动画</button><button class="text-button" id="backQuestion">返回上一题</button></div>
+      </div>
+      <article class="scenario-card">
+        <div class="match-scene" id="matchScene" hidden><div class="broadcast-bar"><span>● LIVE</span><b>YOU 1 — 1 OPP</b><time>78:24</time></div><div class="pov-world rendered-world"><img class="rendered-frame rendered-base" src="assets/scene1/decision.png" alt="第一视角三打一反击" /><img class="rendered-frame rendered-branch" id="counterBranchFrame" alt="" /><div class="bodycam-shade"></div><div class="focus-pulse"></div><div class="scene-format">3D PREVIS · POV</div><div class="moment-label" id="momentLabel">反击推进中…</div><div class="outcome-caption" id="outcomeCaption"></div></div></div>
+        <div class="match-scene trust-scene" id="trustScene" hidden><div class="broadcast-bar"><span>● LIVE</span><b>YOU 1 — 1 OPP</b><time>24:16</time></div><div class="pov-world rendered-world"><img class="rendered-frame rendered-base" src="assets/scene2/decision.png" alt="第一视角接到队友失误后的散落球" /><img class="rendered-frame rendered-branch" id="trustBranchFrame" alt="" /><div class="bodycam-shade"></div><div class="focus-pulse"></div><div class="scene-format">3D PREVIS · TRUST</div><div class="moment-label" id="trustMomentLabel">队友正在带球…</div><div class="outcome-caption" id="trustOutcomeCaption"></div></div></div>
+        <div class="match-scene comeback-scene" id="comebackScene" hidden><div class="broadcast-bar losing"><span>● LIVE</span><b>YOU 1 — 2 OPP</b><time>70:12</time></div><div class="pov-world rendered-world"><img class="rendered-frame rendered-base" src="assets/scene3/decision.png" alt="第一视角看向落后时沉默的队友" /><img class="rendered-frame rendered-branch" id="comebackBranchFrame" alt="" /><div class="bodycam-shade"></div><div class="focus-pulse"></div><div class="scene-format">3D PREVIS · 1—2</div><div class="moment-label" id="comebackMomentLabel">球队落后，没有人说话</div><div class="outcome-caption" id="comebackOutcomeCaption"></div></div></div>
+        <div class="match-scene penalty-scene" id="penaltyScene" hidden><div class="broadcast-bar"><span>● LIVE</span><b>YOU 1 — 1 OPP</b><time>89:51</time></div><div class="pov-world rendered-world penalty-rendered"><img class="rendered-frame rendered-base" src="assets/scene4/decision.png" alt="第一视角最后一分钟点球决策" /><img class="rendered-frame rendered-branch" id="penaltyBranchFrame" alt="" /><div class="bodycam-shade"></div><div class="focus-pulse"></div><div class="scene-format">3D PREVIS · 89:51</div><div class="moment-label" id="penaltyMomentLabel">裁判指向点球点</div><div class="outcome-caption" id="penaltyOutcomeCaption"></div></div></div>
+        <div class="match-scene sub-scene" id="subScene" hidden><div class="broadcast-bar"><span>● TOUCHLINE</span><b>SUBSTITUTION</b><time>62:08</time></div><div class="pov-world rendered-world"><img class="rendered-frame rendered-base" src="assets/scene5/decision.png" alt="第一视角走向场边教练席" /><img class="rendered-frame rendered-branch" id="subBranchFrame" alt="" /><div class="bodycam-shade"></div><div class="focus-pulse"></div><div class="scene-format">3D PREVIS · SUB</div><div class="moment-label" id="subMomentLabel">场边亮起你的号码</div><div class="outcome-caption" id="subOutcomeCaption"></div></div></div>
+        <div class="match-scene interview-scene" id="interviewScene" hidden><div class="broadcast-bar interview-bar"><span>● POST MATCH</span><b>MIXED ZONE</b><time>FT 1—2</time></div><div class="pov-world rendered-world interview-rendered"><img class="rendered-frame rendered-base" src="assets/scene6/decision.png" alt="第一视角面对赛后混合采访区" /><img class="rendered-frame rendered-branch" id="interviewBranchFrame" alt="" /><div class="bodycam-shade"></div><div class="focus-pulse"></div><div class="scene-format">3D PREVIS · MIXED ZONE</div><div class="moment-label" id="interviewMomentLabel">比赛结束 · 混合采访区</div><div class="outcome-caption" id="interviewOutcomeCaption"></div></div></div>
+        <p class="scenario-meta" id="scenarioMeta"></p><h2 id="scenarioTitle"></h2><p id="scenarioPrompt"></p><div class="options" id="scenarioOptions"></div>
+      </article>
+    </section>
+
+    <section class="view" id="self-result">
+      <div class="result-heading"><p class="kicker">本人球探档案</p><h1><span data-name></span>认为自己是：</h1></div>
+      <div class="result-grid">
+        <article class="persona-card dossier-card"><span>SELF REPORT · MATCH FILE</span><h2 id="selfPersona"></h2><p class="persona-definition" id="selfDescription"></p><dl class="persona-details"><div><dt>你的球场角色</dt><dd id="selfRole"></dd></div><div><dt>最明显的倾向</dt><dd id="selfTraits"></dd></div><div><dt>关键比赛时刻</dt><dd id="selfMoment"></dd></div><div><dt>可能被误解</dt><dd id="selfMisread"></dd></div></dl></article>
+        <article class="dimension-card"><h3>本人五维</h3><div id="selfBars"></div><p class="card-footnote">分数表示倾向，不代表能力高低。</p></article>
+      </div>
+      <section class="claims-panel"><div class="section-heading"><div><p class="eyebrow">队友要核验的证词</p><h3>你说的，队友认吗？</h3></div><span>每位朋友核验 5 条 · 约 20–30 秒</span></div><div id="claimPreview"></div></section>
+      <div class="actions"><button class="secondary" id="saveSelfCard">保存本人人格卡</button><button class="secondary" id="openInviteCenter">分享给远程朋友</button><button class="primary" id="startLocalFromSelf">让身边的朋友帮我核验</button></div>
+    </section>
+
+    <section class="view" id="case-dashboard">
+      <div class="result-heading"><p class="kicker">队友核验中心</p><h1>怎么让朋友<br>帮你核验？</h1><p class="description">如果朋友就在身边，把设备交给他，20–30 秒就能完成一次核验；如果朋友不在身边，再使用链接分享。</p></div>
+      <section class="verification-mode-grid">
+        <article class="verification-mode local-mode"><span>推荐 · 同设备</span><h3>朋友就在身边</h3><p>朋友直接在你的设备上完成核验，反馈会立即进入档案。</p><button class="primary" id="startLocalFromDashboard">让身边的朋友帮我核验</button></article>
+        <article class="verification-mode remote-mode"><span>远程分享</span><h3>朋友不在身边</h3><p>复制邀请链接给朋友。完成后仍需由朋友把回传链接发给你。</p><button class="secondary" id="shareRemoteFriend">分享链接给远程朋友</button></article>
+      </section>
+      <div class="remote-slots-heading"><p class="eyebrow">远程邀请状态</p><span>每个槽位只接收一份反馈</span></div>
+      <section class="slot-grid" id="slotGrid"></section>
+      <section class="coverage-panel"><div><span>当前报告阶段</span><strong id="dashboardStage"></strong></div><div><span>已覆盖维度</span><strong id="dashboardCoverage"></strong></div><div><span>独立朋友</span><strong id="dashboardFriends"></strong></div></section>
+      <div class="actions"><button class="secondary" id="backToSelf">查看本人档案</button><button class="primary" id="viewReport">查看当前对照报告</button></div>
+      <p class="privacy-note wide">链接中的昵称、人格和核验陈述对持有链接的人可见。请只发给你信任的队友，不要填写敏感信息。</p>
+    </section>
+
+    <section class="view" id="local-friend-intro">
+      <div class="panel handoff-panel"><p class="kicker">同设备核验 · 把设备交给朋友</p><h1><span data-name></span>想知道，<br>你眼中的他。</h1><p class="description">请填写你的称呼，再用一次点击判断 5 条球场说法。预计只需 20–30 秒，完成后反馈会立即进入本人档案。</p><label class="field-label" for="localFriendName">你的称呼</label><input id="localFriendName" maxlength="10" placeholder="例如：大学队友" autocomplete="off" /><button class="primary" id="startLocalVerify" disabled>开始核验 5 条说法</button><button class="text-button local-cancel" id="cancelLocalVerify">暂不核验，交还设备</button><p class="privacy-note">称呼只保存在这台设备的本人档案中。请使用关系称呼，不要填写敏感信息。</p></div>
+      <aside class="logic-card"><b>DEVICE HANDOFF</b><strong>不会生成分享链接</strong><p>本次反馈直接写入当前浏览器，不修改地址，也不会产生半条反馈。</p></aside>
+    </section>
+
+    <section class="view" id="local-verify"><div class="quiz-head"><div><span id="localVerifyNumber">核验 1 / 5</span><div class="progress"><i id="localVerifyProgress"></i></div></div><span class="friend-badge" id="localFriendBadge"></span></div><article class="scenario-card verify-card"><p class="scenario-meta">同设备核验 · 一次点击</p><blockquote id="localClaimText"></blockquote><h2>据你所知，这符合他吗？</h2><div class="options verify-options" id="localVerifyOptions"></div></article></section>
+
+    <section class="view" id="local-friend-done">
+      <div class="panel centered return-panel"><p class="status-mark">VERIFIED</p><p class="kicker">核验已完成</p><h1>反馈已经进入<br>本人档案。</h1><p class="description local-done-copy">核验已完成，正在生成你们的对照报告</p></div>
+    </section>
+
+    <section class="view" id="friend-intro">
+      <div class="panel"><p class="kicker">队友视角 · 第 <span id="inviteSlotNumber"></span> 个核验位</p><h1><span data-name></span>说自己是<br><em id="invitePersona"></em>。</h1><p class="description">请用一次点击判断 5 条简短球场说法，预计只需 20–30 秒。答案不会自动回传；完成后请把生成的结果链接发回给本人。</p><label class="field-label" for="friendName">你的称呼</label><input id="friendName" maxlength="10" placeholder="例如：大学队友" autocomplete="off" /><button class="primary" id="startVerify" disabled>开始核验 5 条说法</button><p class="privacy-note">称呼会写进回传链接，任何拿到链接的人都能看到。请使用关系称呼，不要填写敏感信息。</p></div>
+      <aside class="logic-card"><b>PRIVATE LINK</b><strong>这不是匿名服务器</strong><p>本页不向服务器提交答案。信息只存在于当前浏览器和你主动分享的链接中。</p></aside>
+    </section>
+
+    <section class="view" id="verify"><div class="quiz-head"><div><span id="verifyNumber">核验 1 / 5</span><div class="progress"><i id="verifyProgress"></i></div></div><span class="friend-badge" id="friendBadge"></span></div><article class="scenario-card verify-card"><p class="scenario-meta">本人说法 · 一次点击</p><blockquote id="claimText"></blockquote><h2>据你所知，这符合他吗？</h2><div class="options verify-options" id="verifyOptions"></div></article></section>
+
+    <section class="view" id="friend-done">
+      <div class="panel centered return-panel"><p class="status-mark">PASS BACK</p><p class="kicker">核验完成 · 还差最后一步</p><h1>把结果链接，<br>发回给<span data-name></span>。</h1><p class="description">这份反馈不会自动回传。只有本人打开下面的链接，核验才会进入他的档案。</p><label class="field-label" for="returnLink">核验结果回传链接</label><div class="copy-field"><input id="returnLink" readonly /><button class="primary" id="copyReturnLink">复制回传链接</button></div><p class="return-summary" id="returnSummary"></p></div>
+    </section>
+
+    <section class="view" id="final">
+      <div class="result-heading"><p class="kicker" id="reportStageKicker">初步对照报告</p><h1>你以为的你，<br>和队友眼中的你。</h1><p class="description report-note">核验完整度表示已有多少比赛证词被覆盖，不是科学测量结果。每个维度都会标出核验人数和分歧程度。</p></div>
+      <div class="comparison-personas"><article><span>本人版本</span><h2 id="finalSelfPersona"></h2></article><div class="versus">VS</div><article><span>朋友版本</span><h2 id="friendPersona"></h2><p class="witness-line" id="reportWitnesses"></p></article></div>
+      <article class="final-persona"><p>当前反差称号</p><h2 id="finalPersona"></h2><p id="finalDescription"></p><div class="confidence"><strong id="confidence"></strong><span id="confidenceHint"></span></div></article>
+      <figure class="report-scene"><img id="reportSceneImage" src="assets/scene6/decision.png" alt="赛后混合采访区的第一视角场景" /><figcaption>关键比赛时刻 · 赛后混合采访区</figcaption></figure>
+      <section class="compare-table"><div class="table-head"><span>维度</span><span>本人</span><span>队友平均</span><span>核验状态</span></div><div id="compareRows"></div></section>
+      <section class="report-grid"><article class="evidence-list"><h3>最大认知反差</h3><div id="differenceSummary"></div></article><article class="evidence-list"><h3>队友眼中的典型行为</h3><div id="friendBehavior"></div></article></section>
+      <section class="missing-panel" id="missingPanel"></section>
+      <div class="actions"><button class="secondary" id="reportInvites">返回邀请中心</button><button class="secondary" id="saveFinalCard">保存对照结果卡</button><button class="primary" id="newProfile">重新创建档案</button></div>
+    </section>
+
+    <section class="view" id="link-error"><div class="panel centered"><p class="status-mark error">LINK ERROR</p><p class="kicker">这个链接无法使用</p><h1 id="linkErrorTitle">链接内容无效</h1><p class="description" id="linkErrorMessage"></p><button class="primary" data-action="home">返回首页</button></div></section>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="data.js"></script><script src="scoring.js"></script><script src="share.js"></script><script src="script.js"></script>
+</body>
+</html>

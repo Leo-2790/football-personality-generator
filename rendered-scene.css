@@ -1,0 +1,108 @@
+.match-scene .rendered-world{
+  height:min(52vw,430px);
+  min-height:310px;
+  background:#07100b;
+  perspective:none;
+}
+
+.rendered-frame{
+  position:absolute;
+  inset:-2%;
+  width:104%;
+  height:104%;
+  object-fit:cover;
+  object-position:center 54%;
+  z-index:1;
+  transform:scale(1.035) rotate(-.2deg);
+  filter:saturate(.92) contrast(1.04);
+  will-change:transform,opacity,filter;
+}
+
+.rendered-branch{
+  z-index:2;
+  opacity:0;
+  transform:scale(1.025);
+  transition:opacity .18s ease,transform .95s cubic-bezier(.2,.75,.2,1);
+}
+
+.bodycam-shade{
+  position:absolute;
+  z-index:4;
+  inset:0;
+  pointer-events:none;
+  background:
+    linear-gradient(180deg,rgba(0,0,0,.13),transparent 28%,transparent 68%,rgba(0,0,0,.32)),
+    radial-gradient(ellipse at center,transparent 52%,rgba(1,6,4,.28) 100%);
+}
+
+.focus-pulse{
+  position:absolute;
+  z-index:5;
+  inset:0;
+  opacity:0;
+  pointer-events:none;
+  background:radial-gradient(circle at 50% 61%,transparent 0 20%,rgba(3,8,5,.26) 68%);
+}
+
+.scene-format{
+  position:absolute;
+  z-index:7;
+  right:13px;
+  top:13px;
+  padding:5px 7px;
+  border:1px solid rgba(255,255,255,.28);
+  color:rgba(255,255,255,.72);
+  font:700 8px/1 system-ui,sans-serif;
+  letter-spacing:.14em;
+  backdrop-filter:blur(5px);
+}
+
+.match-scene .rendered-world .moment-label,
+.match-scene .rendered-world .outcome-caption{z-index:8}
+
+.match-scene.playing .rendered-world .rendered-base{
+  animation:renderedRun 1.6s cubic-bezier(.36,.05,.18,1) both;
+}
+
+.match-scene.decision .rendered-world .rendered-base{
+  transform:scale(1.012);
+  filter:saturate(.82) contrast(1.08) brightness(.87);
+  transition:transform .4s ease,filter .35s ease;
+}
+
+.match-scene.decision .rendered-world .focus-pulse{
+  opacity:1;
+  animation:decisionBreath 1.5s ease-in-out infinite;
+}
+
+.match-scene[class*="outcome-"] .rendered-world .rendered-branch{
+  opacity:1;
+  transform:scale(1.065);
+}
+
+.match-scene[class*="outcome-"] .rendered-world .outcome-caption{opacity:1}
+
+@keyframes renderedRun{
+  0%{transform:scale(1.09) translate3d(-.7%,1.2%,0) rotate(-.65deg);filter:blur(1.2px) saturate(.82)}
+  18%{transform:scale(1.075) translate3d(.6%,-.7%,0) rotate(.45deg)}
+  37%{transform:scale(1.058) translate3d(-.4%,.5%,0) rotate(-.35deg)}
+  57%{transform:scale(1.043) translate3d(.35%,-.3%,0) rotate(.2deg)}
+  78%{transform:scale(1.025) translate3d(-.15%,.15%,0) rotate(-.1deg)}
+  100%{transform:scale(1.012) translate3d(0,0,0);filter:blur(0) saturate(.92)}
+}
+
+@keyframes decisionBreath{
+  0%,100%{opacity:.56}
+  50%{opacity:.85}
+}
+
+@media(max-width:680px){
+  .match-scene .rendered-world{height:330px;min-height:0}
+  .rendered-frame{object-position:center center}
+  .scene-format{display:none}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .match-scene.playing .rendered-world .rendered-base,
+  .match-scene.decision .rendered-world .focus-pulse{animation:none}
+}
