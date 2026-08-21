@@ -1,6 +1,7 @@
 const {DIMENSIONS,LABELS,PERSONAS,QUESTIONS,SCENES}=FootballData;
 const {scoreAnswers,classifyPersona,buildClaims,rankedDimensions}=FootballScoring;
 const Share=FootballShare;
+const isEn=FootballI18n?.language==='en';
 const $=selector=>document.querySelector(selector);
 const $$=selector=>[...document.querySelectorAll(selector)];
 const views=$$('.view');
@@ -11,12 +12,12 @@ let sceneTimer=null,toastTimer=null;
 function clearSceneTimer(){if(sceneTimer){clearTimeout(sceneTimer);sceneTimer=null}}
 function toast(message){const el=$('#toast');el.textContent=message;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),1900)}
 function show(id){views.forEach(v=>v.classList.toggle('active',v.id===id));$$('[data-name]').forEach(el=>el.textContent=state.name);updateStepper(id);scrollTo(0,0)}
-function updateStepper(id){const map={setup:0,quiz:0,'self-result':1,'case-dashboard':2,'local-friend-intro':2,'local-verify':2,'local-friend-done':2,'friend-intro':2,verify:2,'friend-done':2,final:3,'link-error':0},index=map[id]??0;$$('[data-step]').forEach((el,i)=>{el.classList.toggle('current',i===index);el.classList.toggle('done',i<index)});$('#mobileStep').textContent=`第 ${index+1} / 4 步`}
+function updateStepper(id){const map={setup:0,quiz:0,'self-result':1,'case-dashboard':2,'local-friend-intro':2,'local-verify':2,'local-friend-done':2,'friend-intro':2,verify:2,'friend-done':2,final:3,'link-error':0},index=map[id]??0;$$('[data-step]').forEach((el,i)=>{el.classList.toggle('current',i===index);el.classList.toggle('done',i<index)});$('#mobileStep').textContent=isEn?`Step ${index+1} / 4`:`第 ${index+1} / 4 步`}
 function setHashless(){history.replaceState(null,'',location.href.split('#')[0])}
 function copyText(text,success){if(navigator.clipboard?.writeText)return navigator.clipboard.writeText(text).then(()=>toast(success));const area=document.createElement('textarea');area.value=text;document.body.append(area);area.select();document.execCommand('copy');area.remove();toast(success);return Promise.resolve()}
 function showLinkError(title,message){$('#linkErrorTitle').textContent=title;$('#linkErrorMessage').textContent=message;show('link-error')}
 
-function bars(scores,stats){return DIMENSIONS.map(dim=>{const verified=stats?.[dim]?.count;return `<div class="bar-row"><span>${LABELS[dim]}</span><div class="bar"><i style="width:${scores[dim]}%"></i></div><b>${scores[dim]}${verified?`<small> · ${verified}人</small>`:''}</b></div>`}).join('')}
+function bars(scores,stats){return DIMENSIONS.map(dim=>{const verified=stats?.[dim]?.count;return `<div class="bar-row"><span>${LABELS[dim]}</span><div class="bar"><i style="width:${scores[dim]}%"></i></div><b>${scores[dim]}${verified?`<small> · ${verified}${isEn?' checks':'人'}</small>`:''}</b></div>`}).join('')}
 function claimPreview(scores){return rankedDimensions(scores).map((dim,i)=>`<div class="claim-item"><b>0${i+1}</b><span>“${FootballScoring.claimText(dim,scores[dim])}”</span><small>${LABELS[dim]}</small></div>`).join('')}
 
 function startNewQuiz(name){clearSceneTimer();state.name=name.trim();state.answers=[];state.questionIndex=0;state.visited=new Set();state.transitioning=false;Share.saveDraft({schemaVersion:2,name:state.name,answers:[],questionIndex:0,updatedAt:new Date().toISOString()});renderQuestion();show('quiz')}
@@ -28,7 +29,7 @@ function revealDecision(){clearSceneTimer();const config=sceneConfig(),scene=cur
 function renderQuestion(skip=false){
   clearSceneTimer();state.transitioning=false;const question=QUESTIONS[state.questionIndex],config=sceneConfig(),scene=currentScene(),options=$('#scenarioOptions');
   $$('.match-scene').forEach(item=>item.hidden=true);scene.hidden=false;scene.className=config.className;prepareScene(config);
-  $('#questionNumber').textContent=`场景 ${state.questionIndex+1} / ${QUESTIONS.length}`;$('#quizProgress').style.width=`${(state.questionIndex+1)/QUESTIONS.length*100}%`;
+  $('#questionNumber').textContent=isEn?`Scenario ${state.questionIndex+1} / ${QUESTIONS.length}`:`场景 ${state.questionIndex+1} / ${QUESTIONS.length}`;$('#quizProgress').style.width=`${(state.questionIndex+1)/QUESTIONS.length*100}%`;
   $('#scenarioMeta').textContent=question.meta;$('#scenarioTitle').textContent=question.title;$('#scenarioPrompt').textContent=question.prompt;$('#backQuestion').style.visibility=state.questionIndex?'visible':'hidden';
   options.innerHTML=question.options.map((option,index)=>`<button class="option" data-option="${index}"><strong>${option.label}</strong><small>${option.hint}</small></button>`).join('');
   options.querySelectorAll('[data-option]').forEach(button=>button.onclick=()=>chooseAnswer(Number(button.dataset.option)));
@@ -47,30 +48,30 @@ function chooseAnswer(index){
 }
 function advanceQuestion(){clearSceneTimer();if(state.questionIndex<QUESTIONS.length-1){state.questionIndex++;renderQuestion()}else finishSelf(true)}
 function finishSelf(persist=true){clearSceneTimer();state.scores=scoreAnswers(state.answers);state.persona=classifyPersona(state.scores);if(persist)Share.saveDraft({schemaVersion:2,name:state.name,answers:[...state.answers],questionIndex:5,completed:true,updatedAt:new Date().toISOString()});renderSelf();show('self-result')}
-function renderSelf(){const p=state.persona;const lastQuestion=QUESTIONS[QUESTIONS.length-1],lastChoice=state.answers[QUESTIONS.length-1];$('#selfPersona').textContent=p.name;$('#selfDescription').textContent=p.definition;$('#selfRole').textContent=p.role;$('#selfTraits').innerHTML=p.traits.join('<br>');$('#selfMoment').textContent=lastChoice==null?'你还没有选择关键比赛时刻':`第 89 分钟赛后采访：${lastQuestion.options[lastChoice].label}`;$('#selfMisread').textContent=p.misread;$('#selfBars').innerHTML=bars(state.scores);$('#claimPreview').innerHTML=claimPreview(state.scores)}
+function renderSelf(){const p=state.persona;const lastQuestion=QUESTIONS[QUESTIONS.length-1],lastChoice=state.answers[QUESTIONS.length-1];$('#selfPersona').textContent=p.name;$('#selfDescription').textContent=p.definition;$('#selfRole').textContent=p.role;$('#selfTraits').innerHTML=p.traits.join('<br>');$('#selfMoment').textContent=lastChoice==null?(isEn?'You have not chosen your defining match moment yet':'你还没有选择关键比赛时刻'):(isEn?`89th-minute post-match interview: ${lastQuestion.options[lastChoice].label}`:`第 89 分钟赛后采访：${lastQuestion.options[lastChoice].label}`);$('#selfMisread').textContent=p.misread;$('#selfBars').innerHTML=bars(state.scores);$('#claimPreview').innerHTML=claimPreview(state.scores)}
 
 function ensureCase(){if(!state.record){state.record=Share.newCase(state.name,state.answers,state.scores,state.persona);Share.saveCase(state.record);Share.clearDraft()}return state.record}
 function createCase(){ensureCase();renderDashboard();show('case-dashboard')}
-function stageCopy(stage){return {waiting:'还没有队友证词',initial:'初步对照报告',forming:'朋友印象形成中',stable:'较稳定 · 最终人格报告'}[stage]}
+function stageCopy(stage){return (isEn?{waiting:'No teammate evidence yet',initial:'Initial contrast report',forming:'Friend impression forming',stable:'Stable · final personality report'}:{waiting:'还没有队友证词',initial:'初步对照报告',forming:'朋友印象形成中',stable:'较稳定 · 最终人格报告'})[stage]}
 function renderDashboard(){
   const record=state.record,summary=Share.aggregate(record);state.name=record.name;
   $('#slotGrid').innerHTML=record.slots.map(slot=>{
-    const copy={idle:['尚未邀请',slot.friendSlot===0?'先邀请 1 位朋友就能开始。3 位朋友会让报告更稳定。':'可选的第 '+(slot.friendSlot+1)+' 位证词。','复制邀请链接'],waiting:['等待回传','链接已生成。朋友完成约 20–30 秒核验后，会得到一条回传链接。','再次复制邀请链接'],received:['已收到核验',`${slot.friendName} 的反馈已进入档案。`,'已完成']}[slot.status];
-    return `<article class="slot-card"><div class="slot-index"><span>FRIEND SLOT 0${slot.friendSlot+1}</span><span class="slot-status ${slot.status}">${copy[0]}</span></div><h3>第 ${slot.friendSlot+1} 位队友</h3><p>${copy[1]}</p><button class="secondary" data-invite-slot="${slot.friendSlot}" ${slot.status==='received'?'disabled':''}>${copy[2]}</button></article>`
+    const copy=(isEn?{idle:['Not invited',slot.friendSlot===0?'Invite one friend to begin. Three make the report more stable.':`Optional evidence from friend ${slot.friendSlot+1}.`,'Copy invitation link'],waiting:['Waiting for return','Link created. After the check, your friend receives a result link.','Copy invitation again'],received:['Response received',`${slot.friendName}'s feedback is in the profile.`,'Complete']}:{idle:['尚未邀请',slot.friendSlot===0?'先邀请 1 位朋友就能开始。3 位朋友会让报告更稳定。':'可选的第 '+(slot.friendSlot+1)+' 位证词。','复制邀请链接'],waiting:['等待回传','链接已生成。朋友完成约 20–30 秒核验后，会得到一条回传链接。','再次复制邀请链接'],received:['已收到核验',`${slot.friendName} 的反馈已进入档案。`,'已完成']})[slot.status];
+    return `<article class="slot-card"><div class="slot-index"><span>FRIEND SLOT 0${slot.friendSlot+1}</span><span class="slot-status ${slot.status}">${copy[0]}</span></div><h3>${isEn?`Friend ${slot.friendSlot+1}`:`第 ${slot.friendSlot+1} 位队友`}</h3><p>${copy[1]}</p><button class="secondary" data-invite-slot="${slot.friendSlot}" ${slot.status==='received'?'disabled':''}>${copy[2]}</button></article>`
   }).join('');
   $('#dashboardStage').textContent=stageCopy(summary.stage);$('#dashboardCoverage').textContent=`${summary.covered.length} / 5`;$('#dashboardFriends').textContent=`${record.responses.length} / 3`;$('#viewReport').disabled=!record.responses.length;
 }
-function copyInvite(slot){const payload=Share.invitePayload(state.record,slot),url=Share.makeUrl('invite',payload,location.href);Share.markWaiting(state.record,slot);Share.saveCase(state.record);renderDashboard();copyText(url,`第 ${slot+1} 个邀请链接已复制`)}
+function copyInvite(slot){const payload=Share.invitePayload(state.record,slot),url=Share.makeUrl('invite',payload,location.href);Share.markWaiting(state.record,slot);Share.saveCase(state.record);renderDashboard();copyText(url,isEn?`Invitation link ${slot+1} copied`:`第 ${slot+1} 个邀请链接已复制`)}
 
 function startLocalVerification(){
   const record=ensureCase(),slot=Share.firstAvailableSlot(record);
-  if(slot===null){toast('三个朋友核验位都已完成');return false}
+  if(slot===null){toast(isEn?'All three friend slots are complete':'三个朋友核验位都已完成');return false}
   state.localInvite=Share.invitePayload(record,slot);state.localVerifyIndex=0;state.localVerifyLevels=[];state.localSubmitting=false;state.transitioning=false;
   $('#localFriendName').value='';$('#startLocalVerify').disabled=true;show('local-friend-intro');return true
 }
 function renderLocalVerify(){
-  const claim=state.localInvite.claims[state.localVerifyIndex];$('#localVerifyNumber').textContent=`核验 ${state.localVerifyIndex+1} / 5`;$('#localVerifyProgress').style.width=`${(state.localVerifyIndex+1)/5*100}%`;$('#localFriendBadge').textContent=$('#localFriendName').value.trim();$('#localClaimText').textContent=`“${claim.text}”`;
-  $('#localVerifyOptions').innerHTML=VERIFY_LEVELS.map((level,index)=>`<button class="option" data-local-level="${index}"><strong>${level.label}</strong><small>${level.hint}</small></button>`).join('')
+  const claim=state.localInvite.claims[state.localVerifyIndex];$('#localVerifyNumber').textContent=isEn?`Check ${state.localVerifyIndex+1} / 5`:`核验 ${state.localVerifyIndex+1} / 5`;$('#localVerifyProgress').style.width=`${(state.localVerifyIndex+1)/5*100}%`;$('#localFriendBadge').textContent=$('#localFriendName').value.trim();$('#localClaimText').textContent=`“${claim.text}”`;
+  $('#localVerifyOptions').innerHTML=VERIFY_LEVELS.map((level,index)=>`<button class="option" data-local-level="${index}"><strong>${FootballI18n.t(level.label)}</strong><small>${FootballI18n.t(level.hint)}</small></button>`).join('')
 }
 function recordLocalVerify(index){
   if(state.localSubmitting)return;state.localSubmitting=true;state.localVerifyLevels[state.localVerifyIndex]=VERIFY_LEVELS[index].value;
@@ -85,11 +86,11 @@ function finishLocalVerification(){
   Share.saveCase(state.record);state.localInvite=null;state.localVerifyLevels=[];show('local-friend-done');sceneTimer=setTimeout(()=>{state.localSubmitting=false;renderReport()},motionReduced?80:1000)
 }
 
-function openInvite(invite){state.invite=invite;state.name=invite.ownerName;state.verifyIndex=0;state.verifyLevels=[];$('#inviteSlotNumber').textContent=invite.friendSlot+1;$('#invitePersona').textContent=PERSONAS[invite.personaId]?.name||'一名很有想法的球员';$('#friendName').value='';$('#startVerify').disabled=true;show('friend-intro')}
+function openInvite(invite){state.invite=invite;state.name=invite.ownerName;state.verifyIndex=0;state.verifyLevels=[];$('#inviteSlotNumber').textContent=invite.friendSlot+1;$('#invitePersona').textContent=PERSONAS[invite.personaId]?.name||(isEn?'a thoughtful player':'一名很有想法的球员');$('#friendName').value='';$('#startVerify').disabled=true;show('friend-intro')}
 const VERIFY_LEVELS=[{label:'非常符合',hint:'这确实就是他。',value:1},{label:'比较符合',hint:'大部分时候是这样。',value:.5},{label:'不太符合',hint:'他可能高估自己了。',value:-.5},{label:'完全相反',hint:'真实情况恰好反过来。',value:-1}];
-function renderVerify(){const claim=state.invite.claims[state.verifyIndex];$('#verifyNumber').textContent=`核验 ${state.verifyIndex+1} / 5`;$('#verifyProgress').style.width=`${(state.verifyIndex+1)/5*100}%`;$('#friendBadge').textContent=$('#friendName').value.trim();$('#claimText').textContent=`“${claim.text}”`;$('#verifyOptions').innerHTML=VERIFY_LEVELS.map((level,index)=>`<button class="option" data-level="${index}"><strong>${level.label}</strong><small>${level.hint}</small></button>`).join('');$('#verifyOptions').querySelectorAll('[data-level]').forEach(button=>button.onclick=()=>recordVerify(Number(button.dataset.level)))}
+function renderVerify(){const claim=state.invite.claims[state.verifyIndex];$('#verifyNumber').textContent=isEn?`Check ${state.verifyIndex+1} / 5`:`核验 ${state.verifyIndex+1} / 5`;$('#verifyProgress').style.width=`${(state.verifyIndex+1)/5*100}%`;$('#friendBadge').textContent=$('#friendName').value.trim();$('#claimText').textContent=`“${claim.text}”`;$('#verifyOptions').innerHTML=VERIFY_LEVELS.map((level,index)=>`<button class="option" data-level="${index}"><strong>${FootballI18n.t(level.label)}</strong><small>${FootballI18n.t(level.hint)}</small></button>`).join('');$('#verifyOptions').querySelectorAll('[data-level]').forEach(button=>button.onclick=()=>recordVerify(Number(button.dataset.level)))}
 function recordVerify(index){if(state.transitioning)return;state.verifyLevels[state.verifyIndex]=VERIFY_LEVELS[index].value;if(state.verifyIndex<4){state.verifyIndex++;renderVerify()}else finishFriend()}
-function finishFriend(){const friendName=$('#friendName').value.trim(),response=Share.responsePayload(state.invite,friendName,state.verifyLevels),url=Share.makeUrl('response',response,location.href);$('#returnLink').value=url;const agrees=state.verifyLevels.filter(v=>v>0).length;$('#returnSummary').textContent=`你对 ${agrees} / 5 条说法表示认同。复制这条链接，发回给本人；本人打开后才会计入。`;show('friend-done')}
+function finishFriend(){const friendName=$('#friendName').value.trim(),response=Share.responsePayload(state.invite,friendName,state.verifyLevels),url=Share.makeUrl('response',response,location.href);$('#returnLink').value=url;const agrees=state.verifyLevels.filter(v=>v>0).length;$('#returnSummary').textContent=isEn?`You agreed with ${agrees} / 5 statements. Copy this result link and send it to the profile owner; it counts only after they open it.`:`你对 ${agrees} / 5 条说法表示认同。复制这条链接，发回给本人；本人打开后才会计入。`;show('friend-done')}
 
 function contrastFor(record,summary){
   const gaps=summary.covered.map(dim=>({dim,gap:summary.stats[dim].average-record.scores[dim]})).sort((a,b)=>Math.abs(b.gap)-Math.abs(a.gap));

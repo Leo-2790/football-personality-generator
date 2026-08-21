@@ -24,6 +24,7 @@
         <span data-step="test">1 场景自述</span><span data-step="self">2 本人档案</span><span data-step="verify">3 队友核验</span><span data-step="report">4 对照报告</span>
       </div>
       <span class="mobile-step" id="mobileStep">第 1 / 4 步</span>
+      <div class="language-switch" aria-label="Language"><button data-language="zh" type="button">中文</button><span>/</span><button data-language="en" type="button">EN</button></div>
     </header>
 
     <section class="view active" id="setup">
@@ -57,7 +58,7 @@
     </section>
 
     <section class="view" id="self-result">
-      <div class="result-heading"><p class="kicker">本人球探档案</p><h1><span data-name></span>认为自己是：</h1></div>
+      <div class="result-heading"><p class="kicker">本人球探档案</p><h1><span data-name></span> 认为自己是：</h1></div>
       <div class="result-grid">
         <article class="persona-card dossier-card"><span>SELF REPORT · MATCH FILE</span><h2 id="selfPersona"></h2><p class="persona-definition" id="selfDescription"></p><dl class="persona-details"><div><dt>你的球场角色</dt><dd id="selfRole"></dd></div><div><dt>最明显的倾向</dt><dd id="selfTraits"></dd></div><div><dt>关键比赛时刻</dt><dd id="selfMoment"></dd></div><div><dt>可能被误解</dt><dd id="selfMisread"></dd></div></dl></article>
         <article class="dimension-card"><h3>本人五维</h3><div id="selfBars"></div><p class="card-footnote">分数表示倾向，不代表能力高低。</p></article>
@@ -115,6 +116,6 @@
     <section class="view" id="link-error"><div class="panel centered"><p class="status-mark error">LINK ERROR</p><p class="kicker">这个链接无法使用</p><h1 id="linkErrorTitle">链接内容无效</h1><p class="description" id="linkErrorMessage"></p><button class="primary" data-action="home">返回首页</button></div></section>
   </main>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="data.js"></script><script src="scoring.js"></script><script src="share.js"></script><script src="script.js"></script>
+  <script src="i18n.js"></script><script>FootballI18n.init()</script><script src="data.js"></script><script src="scoring.js"></script><script src="share.js"></script><script src="script.js"></script>
 </body>
 </html>

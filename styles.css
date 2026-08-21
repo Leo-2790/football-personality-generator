@@ -5,6 +5,8 @@
 @media(max-width:390px){.topbar{padding:11px 14px}.brand{font-size:13px}.brand small{font-size:8px}.view,.view.active{padding-left:10px;padding-right:10px}.panel,.scenario-card,.persona-card,.dimension-card,.claims-panel,.final-persona,.compare-table,.evidence-list,.missing-panel{padding:17px}.scenario-card h2{font-size:27px}.coverage-panel{gap:7px;padding:13px}.coverage-panel strong{font-size:14px}.coverage-panel span{font-size:9px}.table-head,.compare-row{font-size:10px}.primary,.secondary{min-height:46px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}}
 
+.language-switch{display:flex;align-items:center;gap:4px;padding:5px 7px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--muted);font:800 10px/1 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:nowrap}.language-switch button{border:0;background:transparent;color:var(--muted);font:inherit;padding:4px 6px;border-radius:999px;cursor:pointer}.language-switch button.active{background:var(--ink);color:#fff}.language-switch button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}@media(max-width:390px){.language-switch{padding:3px 4px}.language-switch button{padding:3px 4px}}
+
 /* V0.4 match-report polish */
 :where(button,a,input):focus-visible{outline:3px solid #86aaff;outline-offset:3px}
 .brand:focus-visible{border-radius:5px}

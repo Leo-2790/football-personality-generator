@@ -44,13 +44,14 @@
   }
   function claimText(dim,value){
     const high=value>=50;
-    return {
+    const text={
       ball:high?'关键时刻，我更愿意亲自解决。':'我不会执着于必须由自己解决。',
       team:high?'队友失误时，我仍然愿意相信他。':'比赛结果优先，我会减少不稳定因素。',
       pressure:high?'球队越困难，我越会主动承担。':'逆风时，我更倾向等待明确安排。',
       voice:high?'场面混乱时，我会主动发声。':'我不靠喊话证明自己的作用。',
       risk:high?'我愿意冒险去改变比赛。':'我更愿意先保证不犯错。'
     }[dim];
+    return root.FootballI18n?.t(text)||text;
   }
   function rankedDimensions(scores){return [...DIMENSIONS].sort((a,b)=>Math.abs(scores[b]-50)-Math.abs(scores[a]-50)||DIMENSIONS.indexOf(a)-DIMENSIONS.indexOf(b))}
   function verificationDimensions(scores,slot){

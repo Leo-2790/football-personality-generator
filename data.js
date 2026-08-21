@@ -59,6 +59,7 @@
     interview:{id:'interviewScene',className:'match-scene interview-scene',moment:'interviewMomentLabel',caption:'interviewOutcomeCaption',start:'比赛结束 · 混合采访区',decision:'所有镜头都在等你的回答',delay:1550,types:['teamanswer','selfblame','tactics','luck'],captions:['你把失利归于整个团队。','你先谈自己的责任。','你指出战术执行的问题。','你用运气避免公开制造矛盾。'],dir:'scene6',branch:'interviewBranchFrame'}
   };
   const api={DIMENSIONS,LABELS,PERSONAS,QUESTIONS,SCENES};
+  root.FootballI18n?.localizeObject(api);
   root.FootballData=api;
   if(typeof module!=='undefined'&&module.exports)module.exports=api;
 })(typeof globalThis!=='undefined'?globalThis:this);
