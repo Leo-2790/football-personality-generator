@@ -4,6 +4,8 @@
 
 这是一个可直接部署到 GitHub Pages 的静态网页作品集项目。
 
+**在线体验：** [中文版](https://leo-2790.github.io/football-personality-generator/?lang=zh) · [English version](https://leo-2790.github.io/football-personality-generator/?lang=en)
+
 ## 中英双语体验
 
 界面支持中文和英文，可通过顶部的 `中文 / EN` 切换。语言选择会保存在当前浏览器中；英文状态下生成的邀请与回传链接也会保留 `lang=en`，方便英语用户直接完成队友核验。
@@ -136,6 +138,7 @@ python3 -m http.server 4173
 node tests/scoring.test.js
 node tests/share.test.js
 python3 tests/e2e_v03.py
+python3 tests/i18n_e2e.py
 ```
 
 端到端测试要求本机已经在 4173 端口启动静态服务器，并安装 Python Playwright；测试截图属于本地验收产物，不是发布必需文件。
@@ -175,3 +178,5 @@ Base64URL 只是编码，不是加密。任何拿到邀请或回传链接的人�
 - 报告历史版本与多人样本扩容。
 
 素材说明见 [ASSET_NOTICE.md](ASSET_NOTICE.md)。
+
+准备对外介绍项目时，可参考 [Reddit 英文发布草稿](docs/reddit-launch.md)。
